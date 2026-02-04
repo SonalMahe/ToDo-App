@@ -24,7 +24,7 @@ const rl = readline.createInterface({
 
 // Add a new todo
 const addTodo = (): void => {
-  rl.question("Enter task: ", (text: string) => {
+  rl.question(chalk.red("Enter task: "), (text: string) => {
     if (text.trim() === "") {
       console.log(chalk.blue("Task cannot be empty!\n"));
       return showMenu();
@@ -46,7 +46,7 @@ const addTodo = (): void => {
         };
 
         todos.push(newTodo);
-        console.log(chalk.bold.green("✓ Todo added"));
+        console.log(chalk.bold.green(` ==== ✓ Todo added ===`));
         showMenu();
       });
     });
@@ -61,9 +61,9 @@ const listTodos = (): void => {
     console.log(chalk.magentaBright("❌ No todos yet!\n"));
   } else {
     todos.forEach((todo) => {
-      console.log(
+      console.log(chalk.bgBlueBright(
         `${todo.id}. [${todo.done ? "DONE" : "TODO"}] [${todo.priority.toUpperCase()}] [${todo.category}] ${todo.text}`
-      );
+      ));
     });
     console.log("");
   }
@@ -79,7 +79,7 @@ const markDone = (): void => {
     const todo: Todo | undefined = todos.find((t) => t.id === id);
 
     if (!todo) {
-      console.log(chalk.red("❌ Task not found\n"));
+      console.log(chalk.bgBlueBright("❌ Task not found\n"));
     } else {
       todo.done = true;
       console.log(chalk.bgGreen(" ✔ Task marked as complete!\n"));
@@ -89,6 +89,7 @@ const markDone = (): void => {
 };
 
 // added new Search  command//-(NEW)
+
 const searchTodos = (): void => {
   rl.question("Enter keyword to search: ", (keyword: string) => {
     const results: Todo[] = todos.filter((todo) =>
@@ -100,16 +101,15 @@ const searchTodos = (): void => {
       console.log(chalk.bgCyan("No matching todos.\n"));
     } else {
       results.forEach((todo: Todo) => {
-        console.log(
+        console.log(chalk.bgYellowBright(
           `${todo.id}. [${todo.done ? "DONE" : "TODO"}] ${todo.text}`
-        );
+        ));
       });
       console.log("");
     }
     showMenu();
   });
 };
-
 
 
 // Remove a todo
@@ -125,7 +125,6 @@ const removeTodo = (): void => {
     } else {
       todos = updatedTodos;
       console.log(chalk.red("🗑️ Todo removed!"));
-
     }
 
     showMenu();
@@ -134,12 +133,11 @@ const removeTodo = (): void => {
 
 
 // Clear all todos//NEW//-
-
 const clearTodos = (): void => {
-  rl.question("Delete ALL todos? (yes/no): ", (answer: string) => {
+  rl.question(chalk.bgYellow("Delete ALL todos? (yes/no): "), (answer: string) => {
     if (answer.toLowerCase() === "yes") {
       todos = [];
-      console.log("✓ All todos cleared!\n");
+      console.log(chalk.bgBlueBright("✓ All todos cleared!\n"));
     } else {
       console.log("Clear cancelled.\n");
     }
@@ -169,7 +167,7 @@ const handleCommand = (command: string): void => {
       clearTodos();
       break;
     case "exit":
-      console.log("Goodbye!");
+      console.log(chalk.red("Goodbye!"));
       rl.close();
       break;
     default:
@@ -189,6 +187,6 @@ const showMenu = (): void => {
 };
 
 // Start the app
-console.log("\n=== Todo List App ===");
-console.log("Commands: Add, List, Done, Search, Remove, Clear,  Exit \n");
+// console.log("\n=== Todo List App ===");
+// console.log("Commands: Add, List, Done, Search, Remove, Clear,  Exit \n");
 showMenu();
